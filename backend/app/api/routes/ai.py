@@ -75,7 +75,7 @@ def _build_anonymized_user_context(db: Session, user: User) -> dict | None:
 
 
 @router.get("/status")
-def ai_status(current_user: User = Depends(get_current_user)) -> dict:
+def ai_status() -> dict:
     return {
         "ai_configured": gemini_service.is_configured,
         "provider": gemini_service.provider,

@@ -51,6 +51,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     refreshUser();
+    const handleUnauthorized = () => {
+      setUser(null);
+      setToken(null);
+    };
+    window.addEventListener('fingenie:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('fingenie:unauthorized', handleUnauthorized);
   }, [refreshUser]);
 
   const login = async (email: string, password: string): Promise<User> => {

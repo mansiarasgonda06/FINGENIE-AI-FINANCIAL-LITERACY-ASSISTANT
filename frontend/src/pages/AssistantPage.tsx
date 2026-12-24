@@ -105,9 +105,9 @@ export function AssistantPage() {
   };
 
   return (
-    <div className="h-[calc(100vh-8rem)] min-h-[580px] flex flex-col lg:flex-row gap-5">
+    <div className="min-h-[620px] lg:h-[calc(100vh-5rem)] flex flex-col lg:flex-row gap-5">
       {/* Conversations sidebar */}
-      <Card className="lg:w-72 shrink-0 flex flex-col p-4 max-h-60 lg:max-h-none">
+      <Card className="lg:w-72 shrink-0 flex flex-col p-4 max-h-56 lg:max-h-none">
         <button
           type="button"
           onClick={() => setActiveId(null)}

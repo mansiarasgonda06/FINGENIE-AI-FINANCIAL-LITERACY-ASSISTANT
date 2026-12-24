@@ -26,6 +26,7 @@ api.interceptors.response.use(
       const hasToken = Boolean(localStorage.getItem(TOKEN_KEY));
       if (hasToken) {
         localStorage.removeItem(TOKEN_KEY);
+        window.dispatchEvent(new Event('fingenie:unauthorized'));
       }
     }
     return Promise.reject(error);

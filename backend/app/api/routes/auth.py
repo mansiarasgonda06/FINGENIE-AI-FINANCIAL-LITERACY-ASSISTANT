@@ -69,7 +69,7 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)) -> AuthRes
     db.commit()
     db.refresh(user)
 
-    token = create_access_token(user.id)
+    token = create_access_token(user.id, extra_claims={"name": user.full_name, "email": user.email})
     return AuthResponse(access_token=token, user=UserOut.model_validate(user))
 
 
@@ -82,7 +82,7 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)) -> AuthResponse:
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password.",
         )
-    token = create_access_token(user.id)
+    token = create_access_token(user.id, extra_claims={"name": user.full_name, "email": user.email})
     return AuthResponse(access_token=token, user=UserOut.model_validate(user))
 
 
